@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RUM Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>RUM Collector</h1>
+    <div class="status">
+      <span id="status-indicator" class="status-dot active"></span>
+      <span id="status-text">Активен</span>
+    </div>
+  </div>
+
+  <!-- Информация о ПК -->
+  <div class="pc-info-section">
+    <div class="pc-display">
+      <label>Текущее имя ПК:</label>
+      <div id="current-pc-name" class="pc-name-display">Определяется...</div>
+      <div class="help-text">Автоматически определяется системой</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <!-- Агрегированная статистика -->
+    <div class="stats-section">
+      <h3>Агрегированные метрики</h3>
+      
+      <div class="metric-row">
+        <span class="metric-label">LCP (медиана):</span>
+        <span id="lcp-median" class="metric-value">-</span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">INP (медиана):</span>
+        <span id="inp-median" class="metric-value">-</span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">CLS (медиана):</span>
+        <span id="cls-median" class="metric-value">-</span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">TTFB (медиана):</span>
+        <span id="ttfb-median" class="metric-value">-</span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Long Tasks (доля):</span>
+        <span id="long-tasks-ratio" class="metric-value">-</span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Error Rate:</span>
+        <span id="error-rate" class="metric-value">-</span>
+      </div>
+      
+      <div class="metric-row">
+        <span class="metric-label">Клик → Карточка:</span>
+        <span id="click-to-card" class="metric-value">-</span>
+      </div>
+    </div>
+
+    <!-- Быстрые настройки -->
+    <div class="settings-section">
+      <h3>Настройки</h3>
+      
+      <label class="setting-item">
+        <input type="checkbox" id="rum-enabled">
+        <span class="checkmark"></span>
+        <span class="label-text">Включить сбор данных</span>
+      </label>
+      
+      <div class="server-setting">
+        <label for="server-url">URL сервера:</label>
+        <input type="url" id="server-url" placeholder="https://your-server.com/rum">
+      </div>
+    </div>
+
+    <!-- Действия -->
+    <div class="actions">
+      <button id="export-btn" class="btn btn-primary">Экспорт отчёта</button>
+      <button id="clear-btn" class="btn btn-secondary">Очистить данные</button>
+      <button id="save-settings" class="btn btn-success">Сохранить</button>
+    </div>
+
+    <!-- Информация о данных -->
+    <div class="info-section">
+      <div class="info-row">
+        <span class="info-label">Идентификатор ПК:</span>
+        <span id="pc-identifier" class="info-value pc-id">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Записей Web Vitals:</span>
+        <span id="web-vitals-count" class="info-value">0</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Агрегат. записей:</span>
+        <span id="aggregated-count" class="info-value">0</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Период сбора:</span>
+        <span id="collection-period" class="info-value">-</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

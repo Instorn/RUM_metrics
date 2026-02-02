@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "customPCName": {
+      "type": "string",
+      "description": "PC name for identification"
+    },
+    "serverUrl": {
+      "type": "string", 
+      "description": "RUM data server URL"
+    },
+    "rumEnabled": {
+      "type": "boolean",
+      "description": "Enable data collection"
+    },
+    "organizationName": {
+      "type": "string",
+      "description": "Organization name"
+    },
+    "department": {
+      "type": "string", 
+      "description": "Department name"
+    },
+    "location": {
+      "type": "string",
+      "description": "Office location"
+    }
+  }
+}

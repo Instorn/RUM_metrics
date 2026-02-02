@@ -1,0 +1,41 @@
+﻿{
+  "manifest_version": 3,
+  "name": "RUM Data Collector",
+  "version": "1.1.1",
+  "description": "Extension for collecting Real User Monitoring data with automatic PC identification",
+  
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "downloads",
+    "tabs"
+  ],
+  
+  "storage": {
+    "managed_schema": "schema.json"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RUM Collector"
+  },
+  
+  "icons": {
+    "16": "icon16.svg",
+    "48": "icon48.svg",
+    "128": "icon128.svg"
+  }
+}
